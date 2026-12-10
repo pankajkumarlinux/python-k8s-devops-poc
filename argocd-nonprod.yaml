@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: python-nonprod
+  name: python-app
   namespace: argocd
 spec:
   project: default
