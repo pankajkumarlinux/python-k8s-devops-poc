@@ -6,7 +6,7 @@ from fastapi import FastAPI
 app = FastAPI(title="Kubernetes DevOps POC")
 
 APP_ENV = os.getenv("APP_ENV", "local")
-APP_VERSION = os.getenv("APP_VERSION", "2.0.0")
+APP_VERSION = os.getenv("APP_VERSION", "3.0.0")
 
 
 @app.get("/")
