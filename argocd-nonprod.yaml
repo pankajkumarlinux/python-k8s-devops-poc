@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: python-nonprod
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/pankajkumarlinux/python-k8s-devops-poc.git
+    targetRevision: main
+    path: charts/python-app
+    helm:
+      valueFiles:
+        - ../../gitops/nonprod/values.yaml
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: python-nonprod
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
